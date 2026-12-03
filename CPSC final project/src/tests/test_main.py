@@ -1,5 +1,5 @@
 import pytest
-
+from pathlib import Path
 from exceptions import InvalidStatError
 from main import Batter, Pitcher, Roster
 
@@ -18,13 +18,13 @@ def test_batter_ops_and_zero_division_edge_case():
     # Test OPS calculation
     # OBP = 15/35, SLG = 20/30, OPS = OBP + SLG
     expected_ops = (15/35) + (20/30)
-    assert batter.ops() == pytest.approx(expected_ops, rel=1e-5)
+    assert batter.primary_metric() == pytest.approx(expected_ops, rel=1e-5)
 
     zero_ab_batter = Batter("Zero AB", "TOR", 0, 0, 0, 0, 0, 0)
 
     assert zero_ab_batter.batting_average() == 0.0
-    assert zero_ab_batter.slugging_percentage == 0.0
-    assert zero_ab_batter.primary_metric == 0.0
+    assert zero_ab_batter.slugging_percentage() == 0.0
+    assert zero_ab_batter.primary_metric() == 0.0
 
 
 
@@ -62,3 +62,20 @@ def test_roster_top_batters_and_pitchers():
 
     assert roster.top_batters(1)[0].name == "High OPS"
     assert roster.top_pitchers(1)[0].name == "Ace"
+
+def test_load_sample_players_csv():
+    src_dir = Path (__file__).parent.parent
+    csv_path = src_dir /  "sample_players.csv"
+    if not csv_path.exists():
+        csv_path = src_dir / "data" / "sample_players.csv"
+
+    roster = Roster("Sample Roster")
+    roster.load_data_from_csv(str(csv_path))
+
+    batters = roster.players.get("Batter", [])
+    pitchers = roster.players.get("Pitcher", [])
+
+    assert len(batters) == 15
+    assert len(pitchers) == 10
+    assert roster.top_batters(1)[0].name == "Aaron Judge"
+    assert roster.top_pitchers(1)[0].name == "Emmanuel Clase"
