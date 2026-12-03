@@ -1,0 +1,26 @@
+role,name,team,games_played,hits,at_bats,walks,total_bases,plate_appearances,earned_runs,innings_pitched,hits_allowed
+Batter,Aaron Judge,NYY,139,168,558,115,363,683,0,0.0,0
+Batter,Shohei Ohtani,LAD,153,182,612,78,381,698,0,0.0,0
+Batter,Juan Soto,NYM,136,162,545,124,317,678,0,0.0,0
+Batter,Bobby Witt Jr.,KC,157,195,630,54,355,694,0,0.0,0
+Batter,Yordan Alvarez,HOU,131,160,525,76,307,608,0,0.0,0
+Batter,Gunnar Henderson,BAL,151,172,605,79,331,694,0,0.0,0
+Batter,Mookie Betts,LAD,127,154,510,68,264,586,0,0.0,0
+Batter,Freddie Freeman,LAD,135,166,540,62,275,615,0,0.0,0
+Batter,Kyle Tucker,CHC,129,152,518,74,277,599,0,0.0,0
+Batter,Jose Ramirez,CLE,148,164,592,66,311,667,0,0.0,0
+Batter,Francisco Lindor,NYM,154,169,618,60,309,686,0,0.0,0
+Batter,Elly De La Cruz,CIN,152,158,610,69,283,686,0,0.0,0
+Batter,Corey Seager,TEX,130,146,520,58,265,583,0,0.0,0
+Batter,Ketel Marte,ARI,134,156,536,61,292,604,0,0.0,0
+Batter,Vladimir Guerrero Jr.,TOR,149,184,598,72,316,681,0,0.0,0
+Pitcher,Tarik Skubal,DET,32,0,0,35,0,0,51,192.0,142
+Pitcher,Paul Skenes,PIT,28,0,0,38,0,0,41,168.0,124
+Pitcher,Zack Wheeler,PHI,33,0,0,52,0,0,57,200.0,139
+Pitcher,Corbin Burnes,ARI,32,0,0,48,0,0,63,194.3,165
+Pitcher,Emmanuel Clase,CLE,12,0,0,10,0,0,11,74.3,41
+Pitcher,Zack Gallen,ARI,30,0,0,54,0,0,68,182.0,156
+Pitcher,Logan Gilbert,SEA,34,0,0,37,0,0,75,208.7,162
+Pitcher,Chris Sale,ATL,29,0,0,39,0,0,47,177.7,134
+Pitcher,Mason Miller,ATH,10,0,0,21,0,0,18,65.0,36
+Pitcher,Framber Valdez,HOU,30,0,0,55,0,0,60,184.3,157
