@@ -1,9 +1,7 @@
 from abc import ABC, abstractmethod
 from collections import defaultdict
 import csv
-from fileinput import filename
 from typing import Protocol
-from pathlib import Path
 from exceptions import InvalidStatError
 import sys
 
@@ -93,7 +91,7 @@ class Batter(Player):
         walks: The number of walks by the batter
         total_bases: The total bases achieved by the batter
     Return:
-        Calculates traditional and sabmetric statistics for batters, including batting average, on-base percentage, slugging percentage, and OPS (On-Base Plus Slugging)
+        Calculates traditional and sabermetric statistics for batters, including batting average, on-base percentage, slugging percentage, and OPS (On-Base Plus Slugging)
     """
 
     def __init__(self, name: str, team: str, games_played: int, hits: int, at_bats: int, walks: int, total_bases: int, plate_appearances: int) -> None:
@@ -179,7 +177,7 @@ class Batter(Player):
         return self.total_bases / self.at_bats
 
     def primary_metric(self) -> float:
-        # overridees player's primary_metric method to return OPS for batters
+        # overrides player's primary_metric method to return OPS for batters
         # OPS = OBP + SLG
         return self.on_base_percentage() + self.slugging_percentage()
 
@@ -201,7 +199,7 @@ class Pitcher(Player):
         earned_runs: The number of earned runs allowed by the pitcher
         innings_pitched: The number of innings pitched by the pitcher
     Return:
-        Calculates traditional and sabmetric statistics for pitchers, including ERA (Earned Run Average) and WHIP (Walks plus Hits per Inning Pitched)
+        Calculates traditional and sabermetric statistics for pitchers, including ERA (Earned Run Average) and WHIP (Walks plus Hits per Inning Pitched)
     """
 
     def __init__(self, name: str, team: str, games_played: int, earned_runs: int, innings_pitched: float, walks: int, hits_allowed: int) -> None:
@@ -271,7 +269,7 @@ class Pitcher(Player):
     
 
     def primary_metric(self) -> float:
-        # overridees player's primary_metric method to return ERA for pitchers
+        # overrides player's primary_metric method to return ERA for pitchers
         return self.era()
 
     
@@ -295,8 +293,9 @@ class Roster:
 
     def __init__(self, club_name:str) -> None:
         self.club_name = club_name
-        # mapping bt role name and list of players, using defaultdict to handle missing keys gracefully
-        self.players = dict[str, list[Player]] = defaultdict(list)
+        # mapping by role name and list of players, using defaultdict to handle missing keys gracefully
+        self.players: dict[str, list[Player]] = defaultdict(list)
+
 
     def add_player(self, player: Player) -> None:
         """
@@ -321,7 +320,7 @@ class Roster:
         """
         Returns a list of players in the specified role and team
         """
-        matching:list[Player] = []
+        matching = []
         for player in self.players.get(role, []):
             if player.team == team:
                 matching.append(player)
@@ -331,8 +330,8 @@ class Roster:
         """
         Returns the top n batters based on their primary metric (OPS)
         """
-        batters:list[Batter] = []
-        for player in self._players_by_role["Batter"]:
+        batters:list[Batter] =[]
+        for player in self.players.get("Batter", []):
             if isinstance(player, Batter):
                 batters.append(player)
 
@@ -345,22 +344,22 @@ class Roster:
                     batters[j] = temp
 
         #take up to n batters
-        top_list = list[Batter] = []
+        top_list:list[Batter] = []
         for i in range(n):
             if i < len(batters):
                 top_list.append(batters[i])
-        
+                
         return top_list
   
             
             
 
-    def top_pichers(self, n: int) -> list[Pitcher]:
+    def top_pitchers(self, n: int) -> list[Pitcher]:
         """
         Returns the top n pitchers based on their primary metric (ERA)
         """
-        pitchers = list[Pitcher] = []
-        for player in self._players_by_role["Pitcher"]:
+        pitchers:list[Pitcher] = []
+        for player in self.players.get("Pitcher", []):
             if isinstance(player, Pitcher):
                 pitchers.append(player)
 
@@ -373,7 +372,7 @@ class Roster:
                     pitchers[j] = temp
 
         #take up to n pitchers
-        top_list = list[Pitcher] = []
+        top_list:list[Pitcher] = []
         for i in range(n):
             if i < len(pitchers):
                 top_list.append(pitchers[i])
@@ -415,8 +414,21 @@ class Roster:
                         raise InvalidStatError(f"Unknown role: {role}")
 
         except FileNotFoundError:
-            print(f"File not found: {file_path}", file=sys.stderr)
-        except InvalidStatError as e:
-            print(f"Invalid stat error: {e.message} (value: {e.value})", file=sys.stderr)
+            raise
+        except InvalidStatError:
+            raise
         except Exception as e:
-            print(f"An error occurred while loading data: {e}", file=sys.stderr)
+            raise InvalidStatError(f"Error loading data from CSV: {e}") from e
+
+def rank_players(players: list[RankablePlayer], n: int, reverse: bool = True) -> list[RankablePlayer]:
+    """
+    Ranks players based on their primary metric and returns the top n players
+    Args:
+        players: A list of RankablePlayer objects
+        n: The number of top players to return
+        reverse: If True, ranks from highest to lowest; if False, ranks from lowest to highest
+        """
+
+    if n <= 0:
+        return []
+    return sorted(players, key=lambda player: player.primary_metric(), reverse=reverse)[:n]
